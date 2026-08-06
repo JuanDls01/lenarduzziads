@@ -2,10 +2,8 @@ export const siteConfig = {
   name: "Romina Lenarduzzi",
   role: "Productora Asesora de Seguros",
   location: "Santa Fe Capital, Argentina",
-  email: "romina.lenarduzzi@hitmail.com",
-  // TODO: reemplazar por el número real en formato internacional sin espacios ni signos,
-  // ej. "5493421234567" (Argentina: 54 + 9 + cod. área sin 0 + número sin 15).
-  whatsappNumber: "5493420000000",
+  email: "romina.lenarduzzi@hotmail.com",
+  whatsappNumber: "5493425100456",
   whatsappDefaultMessage:
     "Hola Romina, vi tu página y quisiera consultarte sobre un seguro.",
 };
@@ -23,7 +21,7 @@ export const coverages: Coverage[] = [
   {
     title: "Auto",
     description:
-      "Asegurá tu vehículo con la mejor cobertura y manejá con total tranquilidad.",
+      "Responsabilidad civil, terceros o todo riesgo: te explico qué cubre cada una antes de contratar.",
   },
   {
     title: "Hogar",

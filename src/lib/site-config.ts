@@ -6,6 +6,7 @@ export const siteConfig = {
   whatsappNumber: "5493425100456",
   whatsappDefaultMessage:
     "Hola Romina, vi tu página y quisiera consultarte sobre un seguro.",
+  autoQuoterLink: "https://www.sancristobal.com.ar/pas/lenarduzzi-seguros-santa-fe",
 };
 
 export const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
@@ -15,6 +16,7 @@ export const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${e
 export type Coverage = {
   title: string;
   description: string;
+  quoterLink?: string;
 };
 
 export const coverages: Coverage[] = [
@@ -22,6 +24,7 @@ export const coverages: Coverage[] = [
     title: "Auto",
     description:
       "Responsabilidad civil, terceros o todo riesgo: te explico qué cubre cada una antes de contratar.",
+    quoterLink: siteConfig.autoQuoterLink,
   },
   {
     title: "Hogar",

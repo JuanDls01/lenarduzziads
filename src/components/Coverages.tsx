@@ -34,7 +34,7 @@ export default function Coverages() {
           const Icon = icons[coverage.title];
           return (
             <Reveal key={coverage.title} delay={index * 60}>
-              <div className="h-full rounded-[20px] border border-black/5 bg-white p-6 shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_oklch(0_0_0/0.05)] transition-shadow duration-200 hover:shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_20px_oklch(0_0_0/0.07)]">
+              <div className="flex h-full flex-col rounded-[20px] border border-black/5 bg-white p-6 shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_oklch(0_0_0/0.05)] transition-shadow duration-200 hover:shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_20px_oklch(0_0_0/0.07)]">
                 <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand">
                   {Icon ? <Icon className="h-5 w-5" /> : null}
                 </div>
@@ -44,6 +44,16 @@ export default function Coverages() {
                 <p className="mt-2 text-sm leading-relaxed text-foreground/70">
                   {coverage.description}
                 </p>
+                {coverage.quoterLink ? (
+                  <a
+                    href={coverage.quoterLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pressable mt-4 inline-flex w-fit items-center rounded-full bg-brand-tint px-4 py-2 text-sm font-semibold text-brand-dark hover:bg-brand/15"
+                  >
+                    Cotizar
+                  </a>
+                ) : null}
               </div>
             </Reveal>
           );

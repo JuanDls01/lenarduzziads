@@ -1,47 +1,33 @@
-import {
-  Car,
-  Home,
-  Bike,
-  HeartPulse,
-  Store,
-  PiggyBank,
-  type LucideIcon,
-} from "lucide-react";
+import Image from "next/image";
 import { coverages } from "@/lib/site-config";
 import Reveal from "@/components/Reveal";
 
-const icons: Record<string, LucideIcon> = {
-  Auto: Car,
-  Hogar: Home,
-  Moto: Bike,
-  "Accidentes Personales": HeartPulse,
-  "Integral de Comercio": Store,
-  "Seguro de Retiro": PiggyBank,
-};
-
 export default function Coverages() {
   return (
-    <section id="coberturas" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
-      <h2 className="text-center font-display text-3xl font-semibold leading-[1.1] tracking-[-0.02em] text-brand-dark sm:text-4xl">
+    <section id="coberturas" className="mx-auto max-w-[88rem] scroll-mt-20 px-6 py-24 sm:px-8">
+      <h2 className="max-w-2xl font-display text-4xl font-medium leading-[0.98] tracking-[-0.035em] text-foreground sm:text-5xl">
         ¿Qué querés asegurar?
       </h2>
-      <p className="mx-auto mt-3 max-w-xl text-center leading-relaxed text-foreground/70">
-        Trabajo con varias aseguradoras y te explico qué cubre cada opción — y
-        qué no — antes de contratar.
+      <p className="mt-4 max-w-xl leading-relaxed text-foreground/70">
+        Te explico qué cubre cada opción —y qué no— para que elijas con claridad.
       </p>
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {coverages.map((coverage, index) => {
-          const Icon = icons[coverage.title];
           return (
             <Reveal key={coverage.title} delay={index * 60}>
-              <div className="flex h-full flex-col rounded-[20px] border border-black/5 bg-white p-6 shadow-[0_1px_2px_oklch(0_0_0/0.04),0_4px_12px_oklch(0_0_0/0.05)] transition-shadow duration-200 hover:shadow-[0_1px_2px_oklch(0_0_0/0.04),0_8px_20px_oklch(0_0_0/0.07)]">
-                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-tint text-brand">
-                  {Icon ? <Icon className="h-5 w-5" /> : null}
+              <article className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white">
+                <div className="relative aspect-[3/2] overflow-hidden bg-blush">
+                  <Image
+                    src={coverage.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 29vw, (min-width: 640px) 43vw, 100vw"
+                    className="coverage-image object-cover"
+                  />
                 </div>
-                <h3 className="text-lg font-bold text-brand-dark">
-                  {coverage.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/70">
+                <div className="flex flex-1 flex-col px-5 pb-6 pt-5 sm:px-6">
+                  <h3 className="text-xl font-medium tracking-[-0.025em] text-foreground">{coverage.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground/70">
                   {coverage.description}
                 </p>
                 {coverage.quoterLink ? (
@@ -49,12 +35,13 @@ export default function Coverages() {
                     href={coverage.quoterLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="pressable mt-4 inline-flex w-fit items-center rounded-full bg-brand-tint px-4 py-2 text-sm font-semibold text-brand-dark hover:bg-brand/15"
+                    className="pressable mt-5 inline-flex min-h-11 w-fit items-center rounded-md border border-control px-4 py-2 text-sm font-semibold text-control hover:bg-control hover:text-control-foreground"
                   >
-                    Cotizar
+                    Cotizá tu auto
                   </a>
                 ) : null}
               </div>
+              </article>
             </Reveal>
           );
         })}

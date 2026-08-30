@@ -32,7 +32,7 @@ export default function Reveal({ children, delay = 0, className }: RevealProps) 
     <div
       ref={ref}
       className={className ? `reveal ${className}` : "reveal"}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </div>

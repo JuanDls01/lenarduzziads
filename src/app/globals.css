@@ -1,30 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  /* Neutros con tinte del hue de marca */
-  --background: oklch(0.975 0.005 290);
-  --foreground: oklch(0.25 0.03 290);
-
-  /* Marca: violeta-índigo propio */
-  --brand: oklch(0.45 0.19 292);
-  --brand-dark: oklch(0.32 0.15 292);
-  --brand-light: oklch(0.58 0.17 292);
-  --brand-tint: oklch(0.94 0.03 292);
-
-  /* Acento cálido para sellos de confianza (matrícula, destacados) */
-  --accent: oklch(0.78 0.14 75);
+  --background: oklch(0.993 0.005 325);
+  --foreground: oklch(0.18 0 0);
+  --surface-blush: oklch(0.973 0.018 337);
+  --surface-mint: oklch(0.96 0.081 124);
+  --surface-butter: oklch(0.963 0.061 91);
+  --surface-blue: oklch(0.917 0.042 262);
+  --surface-lavender: oklch(0.941 0.041 309);
+  --control: oklch(0.18 0 0);
+  --control-foreground: oklch(0.993 0.005 325);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand: var(--brand);
-  --color-brand-dark: var(--brand-dark);
-  --color-brand-light: var(--brand-light);
-  --color-brand-tint: var(--brand-tint);
-  --color-accent: var(--accent);
+  --color-blush: var(--surface-blush);
+  --color-mint: var(--surface-mint);
+  --color-butter: var(--surface-butter);
+  --color-blue: var(--surface-blue);
+  --color-lavender: var(--surface-lavender);
+  --color-control: var(--control);
+  --color-control-foreground: var(--control-foreground);
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-fraunces);
+  --font-display: var(--font-newsreader);
 
   /* Motion */
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
@@ -46,6 +45,16 @@ body {
   font-optical-sizing: auto;
 }
 
+::selection {
+  background: var(--surface-mint);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
 /* Feedback de press en botones/CTAs: la UI responde en el pointer-down.
    Hover = color/sombra (definido por elemento); press = scale down. */
 .pressable {
@@ -53,7 +62,6 @@ body {
     color var(--duration-ui) var(--ease-out-strong),
     background-color var(--duration-ui) var(--ease-out-strong),
     border-color var(--duration-ui) var(--ease-out-strong),
-    box-shadow var(--duration-ui) var(--ease-out-strong),
     scale var(--duration-press) var(--ease-out-strong);
 }
 
@@ -61,29 +69,35 @@ body {
   scale: 0.96;
 }
 
-/* Entrada del hero: stagger badge → H1 → párrafo → CTAs */
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
+.coverage-image {
+  transition: transform var(--duration-ui) var(--ease-out-strong);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .group:hover .coverage-image {
+    transform: scale(1.03);
   }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+}
+
+.hero-text-line {
+  display: block;
 }
 
 .hero-enter {
-  animation: rise-in var(--duration-enter) var(--ease-out-strong) both;
+  opacity: 1;
+  translate: none;
 }
 
-/* Reveal on-scroll (IntersectionObserver agrega .is-visible) */
+/* Reveals on-scroll. Cards enter as a group; text rises from behind a crop. */
+.reveal {
+  transition:
+    opacity var(--duration-enter) var(--ease-out-strong) var(--reveal-delay, 0ms),
+    transform var(--duration-enter) var(--ease-out-strong) var(--reveal-delay, 0ms);
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity var(--duration-enter) var(--ease-out-strong),
-    transform var(--duration-enter) var(--ease-out-strong);
+  transform: translateY(22px) scale(0.985);
 }
 
 .reveal.is-visible {
@@ -91,11 +105,24 @@ body {
   transform: none;
 }
 
-/* Sin JS, el contenido nunca debe quedar oculto */
 @media (scripting: none) {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-enter {
+    transition:
+      opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      translate 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 12px;
+    }
   }
 }
 
@@ -115,6 +142,47 @@ body {
   }
 }
 
+.insurer-marquee {
+  display: flex;
+  gap: 4rem;
+  width: max-content;
+}
+
+.insurer-viewport {
+  overflow: hidden;
+}
+
+.insurer-logo-set {
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3.5rem;
+  padding-inline: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .insurer-viewport {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 9%,
+      black 91%,
+      transparent
+    );
+  }
+
+  .insurer-marquee {
+    animation: insurer-scroll 42s linear infinite;
+  }
+}
+
+@keyframes insurer-scroll {
+  to {
+    transform: translateX(calc(-50% - 2rem));
+  }
+}
+
 .wa-float:active {
   scale: 0.96;
 }
@@ -124,14 +192,12 @@ body {
     scroll-behavior: auto;
   }
 
-  .hero-enter {
-    animation: fade-only 200ms ease both;
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
-  .reveal {
-    transform: none;
-    transition: opacity 200ms ease;
-  }
 
   .wa-float {
     transition:
@@ -147,13 +213,26 @@ body {
   .wa-float:active {
     scale: none;
   }
-}
 
-@keyframes fade-only {
-  from {
-    opacity: 0;
+  .insurer-marquee {
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
   }
-  to {
-    opacity: 1;
+
+  .insurer-viewport {
+    overflow: visible;
+  }
+
+  .insurer-marquee > :last-child {
+    display: none;
+  }
+
+  .insurer-logo-set {
+    min-width: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
   }
 }

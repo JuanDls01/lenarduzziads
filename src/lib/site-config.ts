@@ -3,6 +3,7 @@ export const siteConfig = {
   role: "Productora Asesora de Seguros",
   ssnRegistration: "Matrícula SSN 67142",
   location: "Santa Fe Capital, Argentina",
+  url: "https://rominalenarduzzi.com.ar",
   email: "romina.lenarduzzi@hotmail.com",
   whatsappNumber: "5493425100456",
   whatsappDefaultMessage:

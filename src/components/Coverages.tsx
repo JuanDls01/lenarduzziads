@@ -19,7 +19,7 @@ export default function Coverages() {
                 <div className="relative aspect-[3/2] overflow-hidden bg-blush">
                   <Image
                     src={coverage.image}
-                    alt=""
+                    alt={`Ilustración de ${coverage.title.toLowerCase()}`}
                     fill
                     sizes="(min-width: 1024px) 29vw, (min-width: 640px) 43vw, 100vw"
                     className="coverage-image object-cover"

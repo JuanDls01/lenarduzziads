@@ -7,9 +7,9 @@ export default function Hero() {
       <div className="mx-auto grid min-h-[100svh] max-w-[76rem] gap-12 px-6 pb-14 pt-28 sm:pb-16 sm:pt-20 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:py-8">
         <div className="relative z-10 flex flex-col items-start">
           <h1 className="hero-enter max-w-[38rem] text-balance text-5xl font-normal leading-[0.94] tracking-[-0.04em] text-foreground sm:text-6xl lg:text-[5.55rem]">
-            <span className="hero-text-line">Seguros que</span>
-            <span className="hero-text-line">se sienten</span>
-            <span className="hero-text-line"><em className="font-display font-normal">más cerca.</em></span>
+            <span className="hero-text-line">Seguros para vos</span>
+            <span className="hero-text-line">y tu negocio</span>
+            <span className="hero-text-line"><em className="font-display font-normal">en Santa Fe.</em></span>
           </h1>
           <p className="hero-enter mt-7 max-w-[32rem] text-pretty text-lg leading-[1.45] text-foreground/78 sm:text-xl">
             Te acompaño a proteger lo que construiste con coberturas claras,

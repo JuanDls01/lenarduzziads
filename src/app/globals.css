@@ -1,190 +1,163 @@
 @import "tailwindcss";
 
+/*
+  =====================================================================
+  COLORES DE MARCA
+  =====================================================================
+  Salen del Instagram @conromiseguros (muestreados de sus destacadas,
+  el aro de la foto de perfil y los carruseles).
+
+  Regla: en los componentes NUNCA se escribe un color suelto (#hex,
+  bg-violet-600, etc). Siempre se usan estos nombres como clases de
+  Tailwind: bg-brand, text-ink, border-line, bg-surface...
+
+  Para cambiar un color en toda la web, se cambia acá y listo.
+  Cada token tiene su valor en modo claro (:root) y en modo oscuro
+  ([data-theme="dark"]).
+  ---------------------------------------------------------------------
+  paper        fondo general de la página
+  surface      fondo de bloques suaves (cotizador, sobre mí)
+  ink          texto principal
+  muted        texto secundario
+  line         bordes y separadores
+  brand        violeta de Romi (#724cc5): botones, círculos, placas
+  brand-strong violeta más oscuro: hover de botones
+  brand-text   violeta para texto sobre fondo claro (links, detalles)
+  on-brand     texto sobre violeta (blanco)
+  lilac        lila del aro de su foto de perfil
+  deep         fondo del pie de página
+  whatsapp     verde del botón flotante de WhatsApp (no tocar)
+  =====================================================================
+*/
+
 :root {
-  --background: oklch(0.993 0.005 325);
-  --foreground: oklch(0.18 0 0);
-  --surface-blush: oklch(0.973 0.018 337);
-  --surface-mint: oklch(0.96 0.081 124);
-  --surface-butter: oklch(0.963 0.061 91);
-  --surface-blue: oklch(0.917 0.042 262);
-  --surface-lavender: oklch(0.941 0.041 309);
-  --control: oklch(0.18 0 0);
-  --control-foreground: oklch(0.993 0.005 325);
+  --paper: #fdfcff;
+  --surface: #f2edfb;
+  --ink: #1f1534;
+  --muted: #5b5170;
+  --line: #e3dcf0;
+  --brand: #724cc5;
+  --brand-strong: #5c39a8;
+  --brand-text: #6640bb;
+  --on-brand: #ffffff;
+  --lilac: #9a89bd;
+  --deep: #22143f;
+  --on-deep: #d8cdef;
+  --whatsapp: #1fa855;
+  color-scheme: light;
 }
+
+[data-theme="dark"] {
+  --paper: #130c20;
+  --surface: #1d1430;
+  --ink: #f2edfb;
+  --muted: #b6abcb;
+  --line: #2f2546;
+  --brand: #724cc5;
+  --brand-strong: #5f3bb0;
+  --brand-text: #c4adf6;
+  --on-brand: #ffffff;
+  --lilac: #8c7bb3;
+  --deep: #0b0614;
+  --on-deep: #b9aed0;
+  color-scheme: dark;
+}
+
+/* El modo oscuro solo se activa con el botón del encabezado. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-blush: var(--surface-blush);
-  --color-mint: var(--surface-mint);
-  --color-butter: var(--surface-butter);
-  --color-blue: var(--surface-blue);
-  --color-lavender: var(--surface-lavender);
-  --color-control: var(--control);
-  --color-control-foreground: var(--control-foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-newsreader);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-text: var(--brand-text);
+  --color-on-brand: var(--on-brand);
+  --color-lilac: var(--lilac);
+  --color-deep: var(--deep);
+  --color-on-deep: var(--on-deep);
+  --color-whatsapp: var(--whatsapp);
 
-  /* Motion */
+  /* Tipografías: Gabarito para títulos, Hanken Grotesk para texto. */
+  --font-display: var(--font-gabarito);
+  --font-sans: var(--font-hanken);
+
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --duration-press: 140ms;
-  --duration-ui: 200ms;
-  --duration-enter: 500ms;
-}
 
-html {
-  scroll-behavior: smooth;
-}
+  --animate-seal: seal-spin 60s linear infinite;
+  --animate-rise: rise 700ms var(--ease-out-strong) both;
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.font-display {
-  font-optical-sizing: auto;
-}
-
-::selection {
-  background: var(--surface-mint);
-  color: var(--foreground);
-}
-
-:focus-visible {
-  outline: 2px solid var(--foreground);
-  outline-offset: 3px;
-}
-
-/* Feedback de press en botones/CTAs: la UI responde en el pointer-down.
-   Hover = color/sombra (definido por elemento); press = scale down. */
-.pressable {
-  transition:
-    color var(--duration-ui) var(--ease-out-strong),
-    background-color var(--duration-ui) var(--ease-out-strong),
-    border-color var(--duration-ui) var(--ease-out-strong),
-    scale var(--duration-press) var(--ease-out-strong);
-}
-
-.pressable:active {
-  scale: 0.96;
-}
-
-.coverage-image {
-  transition: transform var(--duration-ui) var(--ease-out-strong);
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .group:hover .coverage-image {
-    transform: scale(1.03);
-  }
-}
-
-.hero-text-line {
-  display: block;
-}
-
-.hero-enter {
-  opacity: 1;
-  translate: none;
-}
-
-/* Reveals on-scroll. Cards enter as a group; text rises from behind a crop. */
-.reveal {
-  transition:
-    opacity var(--duration-enter) var(--ease-out-strong) var(--reveal-delay, 0ms),
-    transform var(--duration-enter) var(--ease-out-strong) var(--reveal-delay, 0ms);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(22px) scale(0.985);
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (scripting: none) {
-  .reveal {
-    opacity: 1;
-    transform: none;
+  @keyframes seal-spin {
+    to {
+      rotate: 360deg;
+    }
   }
 
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-enter {
-    transition:
-      opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1),
-      translate 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
-
-    @starting-style {
+  @keyframes rise {
+    from {
       opacity: 0;
-      translate: 0 12px;
+      translate: 0 14px;
     }
   }
 }
 
-/* Botón flotante de WhatsApp: entra ~1s después del load para no
-   competir con el hero. `translate`/`opacity` para la entrada,
-   `scale` para el press — propiedades independientes, sin conflicto. */
-.wa-float {
-  transition:
-    opacity var(--duration-enter) var(--ease-out-strong) 1s,
-    translate var(--duration-enter) var(--ease-out-strong) 1s,
-    scale var(--duration-press) var(--ease-out-strong),
-    box-shadow var(--duration-ui) var(--ease-out-strong);
+/*
+  Bloque de utilidades propias. Son pocas a propósito: todo lo demás
+  se resuelve con clases de Tailwind en el componente.
+*/
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: max(1.25rem, env(safe-area-inset-left));
+}
 
-  @starting-style {
-    opacity: 0;
-    translate: 0 8px;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  ::selection {
+    background: var(--brand);
+    color: var(--on-brand);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--brand);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 }
 
-.insurer-marquee {
-  display: flex;
-  gap: 4rem;
-  width: max-content;
-}
-
-.insurer-viewport {
-  overflow: hidden;
-}
-
-.insurer-logo-set {
-  display: flex;
-  min-width: max-content;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3.5rem;
-  padding-inline: 1rem;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .insurer-viewport {
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 9%,
-      black 91%,
-      transparent
-    );
-  }
-
-  .insurer-marquee {
-    animation: insurer-scroll 42s linear infinite;
-  }
-}
-
-@keyframes insurer-scroll {
-  to {
-    transform: translateX(calc(-50% - 2rem));
-  }
-}
-
-.wa-float:active {
-  scale: 0.96;
+/* Transición entre modos: círculo que se expande desde el botón. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -192,47 +165,11 @@ body {
     scroll-behavior: auto;
   }
 
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-
-  .wa-float {
-    transition:
-      opacity 200ms ease 1s,
-      box-shadow var(--duration-ui) var(--ease-out-strong);
-
-    @starting-style {
-      translate: none;
-    }
-  }
-
-  .pressable:active,
-  .wa-float:active {
-    scale: none;
-  }
-
-  .insurer-marquee {
-    width: auto;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  .insurer-viewport {
-    overflow: visible;
-  }
-
-  .insurer-marquee > :last-child {
-    display: none;
-  }
-
-  .insurer-logo-set {
-    min-width: 0;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.5rem 2.5rem;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,31 +1,42 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import InsurerMarquee from "@/components/InsurerMarquee";
-import Coverages from "@/components/Coverages";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
+import { Header } from "@/components/sections/Header";
+import { Hero } from "@/components/sections/Hero";
+import { Coverages } from "@/components/sections/Coverages";
+import { PolicyReview } from "@/components/sections/PolicyReview";
+import { QuoteForm } from "@/components/sections/QuoteForm";
+import { Approach } from "@/components/sections/Approach";
+import { About } from "@/components/sections/About";
+import { Reviews } from "@/components/sections/Reviews";
+import { Contact } from "@/components/sections/Contact";
+import { Footer } from "@/components/sections/Footer";
+import { WhatsAppFab } from "@/components/sections/WhatsAppFab";
 
+/*
+  Orden de las secciones de la home. Para mover una sección, se mueve
+  su línea acá. Cada sección vive en src/components/sections/ y toma
+  sus textos de src/content/site.ts.
+*/
 export default function Home() {
   return (
     <>
       <a
-        href="#contenido"
-        className="sr-only fixed left-4 top-4 z-[60] rounded-md bg-control px-4 py-3 text-sm font-semibold text-control-foreground focus:not-sr-only"
+        href="#inicio"
+        className="sr-only fixed top-4 left-4 z-50 rounded-full bg-brand px-5 py-3 font-semibold text-on-brand focus:not-sr-only"
       >
         Ir al contenido
       </a>
       <Header />
-      <main id="contenido" className="flex-1">
+      <main id="inicio" className="flex-1">
         <Hero />
-        <InsurerMarquee />
         <Coverages />
+        <PolicyReview />
+        <QuoteForm />
+        <Approach />
         <About />
+        <Reviews />
         <Contact />
       </main>
       <Footer />
-      <WhatsAppFloatingButton />
+      <WhatsAppFab />
     </>
   );
 }

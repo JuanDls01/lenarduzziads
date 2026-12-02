@@ -16,7 +16,8 @@ export function Hero() {
       <div className="container-page grid items-center gap-12 md:grid-cols-[1.15fr_1fr] md:gap-10">
         <div className="animate-rise">
           <h1 className="font-display text-[clamp(2.6rem,6.6vw,5.4rem)] leading-[0.98] font-extrabold tracking-[-0.035em]">
-            {hero.title}
+            {hero.title}{" "}
+            <span className="text-brand-text">{hero.titleHighlight}</span>
           </h1>
           <p className="mt-6 max-w-[54ch] text-lg text-muted sm:text-xl">
             {hero.lead}
@@ -31,7 +32,7 @@ export function Hero() {
             </ButtonLink>
           </div>
           <p className="mt-8 text-sm text-muted">
-            Matrícula SSN {site.ssnNumber} · {site.area}
+            {hero.note}
           </p>
         </div>
 

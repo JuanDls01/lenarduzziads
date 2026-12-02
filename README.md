@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web de Romi Lenarduzzi
 
-## Getting Started
+Landing de Romina Lenarduzzi, Productora Asesora de Seguros (Mat. SSN 67142).
+Hecha con Next.js y Tailwind. Se publica sola en Vercel cada vez que se sube un cambio a `main`.
 
-First, run the development server:
+## Levantarla en tu compu
+
+Necesitás [Bun](https://bun.sh) instalado.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abrí http://localhost:3000. Cada vez que guardás un archivo, la página se actualiza sola.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Dónde se cambia cada cosa
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Quiero cambiar... | Archivo |
+|---|---|
+| Textos, teléfono, mail, horarios, coberturas, compañías, reseñas, redes | `src/content/site.ts` |
+| Colores de la marca | `src/app/globals.css` (bloque "COLORES DE MARCA") |
+| Orden de las secciones | `src/app/page.tsx` |
+| El diseño de una sección | `src/components/sections/<Sección>.tsx` |
+| La foto de Romi | `public/images/portraits/romina-lenarduzzi.png` |
+| Íconos de las coberturas | `src/components/icons.tsx` |
 
-## Learn More
+**El 90% de los cambios se hacen en `src/content/site.ts`.** Si solo cambiás textos, no hace falta tocar nada más.
 
-To learn more about Next.js, take a look at the following resources:
+### Tareas comunes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Sumar una reseña:** en `site.ts`, agregala a la lista `reviews`. La sección "Lo que dicen mis clientes" aparece sola cuando hay al menos una. Solo reseñas reales y con permiso.
+- **Sumar Facebook o TikTok:** en `site.ts`, completá el `url` dentro de `social`. Si está vacío, el botón no se muestra.
+- **Sumar una cobertura:** copiá un bloque de la lista `coverages` en `site.ts` y cambiale los textos. Para el ícono, mirá las instrucciones en `src/components/icons.tsx`.
+- **Cambiar el teléfono:** en `site.ts`, cambiá `whatsapp.number` (solo números, con 549 adelante) y `whatsapp.display` (como se lee).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Antes de subir un cambio
 
-## Deploy on Vercel
+```bash
+bun run lint
+bun run build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Si los dos terminan sin errores, está listo para subir.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Si usás una IA para editar (Claude Code, Cursor)
+
+La IA lee `AGENTS.md` y `MARCA.md` antes de trabajar, así que respeta el estilo sola. Pedile las cosas en criollo, por ejemplo:
+
+- "Agregá esta reseña: ..."
+- "Cambiá el horario a lunes a viernes de 9 a 18"
+- "Sumá el seguro de bicicleta a las coberturas"
+
+Revisá siempre el resultado en http://localhost:3000 antes de subirlo.

@@ -1,14 +1,27 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/site-config";
+import { site } from "@/content/site";
 
-export const alt = `${siteConfig.name} — ${siteConfig.role}`;
-export const size = {
-  width: 1200,
-  height: 630,
-};
+/*
+  Imagen que aparece al compartir el link (WhatsApp, Facebook, etc).
+  Excepción a la regla de "nada de style inline": el generador de
+  imágenes de Next (Satori) solo entiende estilos inline.
+  Los colores son los mismos tokens de src/app/globals.css.
+*/
+export const alt = `${site.name}, ${site.role}`;
+export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+const brand = "#724cc5";
+const lilac = "#9a89bd";
+
+export default async function Image() {
+  const photo = await readFile(
+    join(process.cwd(), "public/images/portraits/romina-lenarduzzi.png"),
+  );
+  const photoSrc = `data:image/png;base64,${photo.toString("base64")}`;
+
   return new ImageResponse(
     (
       <div
@@ -16,44 +29,42 @@ export default function Image() {
           width: "100%",
           height: "100%",
           display: "flex",
-          flexDirection: "column",
-          alignItems: "flex-start",
-          justifyContent: "center",
-          padding: "0 96px",
-          background: "linear-gradient(135deg, #391676 0%, #5d32b3 100%)",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "0 90px",
+          background: brand,
           color: "#fff",
         }}
       >
+        <div style={{ display: "flex", flexDirection: "column", maxWidth: 640 }}>
+          <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1, letterSpacing: -2 }}>
+            {site.shortName}
+          </div>
+          <div style={{ fontSize: 38, marginTop: 24 }}>{site.role}</div>
+          <div style={{ fontSize: 28, marginTop: 40, opacity: 0.85 }}>
+            {`${site.area} · Mat. SSN ${site.ssnNumber}`}
+          </div>
+        </div>
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 96,
-            height: 96,
-            borderRadius: 24,
-            background: "rgba(255, 255, 255, 0.14)",
-            fontSize: 44,
-            fontWeight: 600,
-            marginBottom: 48,
+            width: 400,
+            height: 400,
+            borderRadius: 400,
+            background: lilac,
+            padding: 34,
           }}
         >
-          RL
-        </div>
-        <div style={{ fontSize: 72, fontWeight: 700, lineHeight: 1.1 }}>
-          {siteConfig.name}
-        </div>
-        <div
-          style={{
-            fontSize: 36,
-            marginTop: 20,
-            color: "rgba(255, 255, 255, 0.85)",
-          }}
-        >
-          {`${siteConfig.role} · ${siteConfig.location}`}
+          <img
+            src={photoSrc}
+            alt=""
+            width={332}
+            height={332}
+            style={{ borderRadius: 332, objectFit: "cover", objectPosition: "50% 28%" }}
+          />
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

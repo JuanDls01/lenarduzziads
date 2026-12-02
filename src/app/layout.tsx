@@ -1,95 +1,88 @@
-import type { Metadata } from "next";
-import { Geist, Newsreader } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Gabarito, Hanken_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { siteConfig } from "@/lib/site-config";
+import { coverages, site } from "@/content/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const gabarito = Gabarito({
+  variable: "--font-gabarito",
   subsets: ["latin"],
-});
-
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  axes: ["opsz"],
   display: "swap",
 });
 
-const title = "Romina Lenarduzzi | Seguros en Santa Fe";
-const description =
-  "Asesoramiento en seguros de auto, hogar, moto, comercio, accidentes personales y retiro en Santa Fe Capital. Soy Romina Lenarduzzi, Productora Asesora.";
+const hanken = Hanken_Grotesk({
+  variable: "--font-hanken",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const title = `${site.name} | ${site.role}`;
+const description = `${site.name}, ${site.role} con atención en todo el país. ${coverages
+  .map((c) => c.name)
+  .join(", ")}. Matrícula SSN ${site.ssnNumber}.`;
 
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": `${siteConfig.url}/#romina-lenarduzzi`,
-      name: siteConfig.name,
-      url: siteConfig.url,
-      jobTitle: siteConfig.role,
-      email: siteConfig.email,
-      telephone: `+${siteConfig.whatsappNumber}`,
-      areaServed: {
-        "@type": "City",
-        name: "Santa Fe Capital",
-        containedInPlace: {
-          "@type": "Country",
-          name: "Argentina",
-        },
-      },
+      "@id": `${site.url}/#romina-lenarduzzi`,
+      name: site.name,
+      url: site.url,
+      jobTitle: site.role,
+      email: site.email,
+      telephone: `+${site.whatsapp.number}`,
+      sameAs: [site.social.instagram.url],
+      areaServed: { "@type": "Country", name: "Argentina" },
       hasCredential: {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "Matrícula de Productora Asesora de Seguros",
-        identifier: "67142",
+        identifier: site.ssnNumber,
       },
-      knowsAbout: [
-        "Seguros de auto",
-        "Seguros de hogar",
-        "Seguros de moto",
-        "Accidentes personales",
-        "Seguro integral de comercio",
-        "Seguro de retiro",
-      ],
+      knowsAbout: coverages.map((c) => `Seguro de ${c.name}`),
     },
   ],
 };
 
 export const metadata: Metadata = {
-  // TODO: reemplazar por el dominio real al publicar.
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: title,
-    template: "%s | Romina Lenarduzzi",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: title, template: `%s | ${site.name}` },
   description,
-  alternates: {
-    canonical: "/",
-  },
+  alternates: { canonical: "/" },
   openGraph: {
     title,
     description,
     url: "/",
     type: "website",
     locale: "es_AR",
-    siteName: "Romina Lenarduzzi — Seguros",
+    siteName: `${site.name} · Seguros`,
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/twitter-image"],
-  },
+  twitter: { card: "summary_large_image", title, description },
 };
+
+export const viewport: Viewport = {
+  themeColor: "#724cc5",
+  viewportFit: "cover",
+};
+
+/*
+  Aplica el modo guardado antes de pintar, para que no parpadee.
+  Claro por defecto; oscuro solo si la persona lo eligió con el botón.
+*/
+const themeScript = `try{if(localStorage.getItem("romi-tema")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es-AR"
-      className={`${geistSans.variable} ${newsreader.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${gabarito.variable} ${hanken.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-full flex-col bg-paper font-sans text-[1.0625rem] leading-relaxed text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}

@@ -49,7 +49,11 @@ export const site = {
 };
 
 export const hero = {
-  title: "Seguros para vos y tu negocio, estés donde estés.",
+  title: "Seguros para vos y tu negocio",
+  // Remate del título, se muestra en violeta.
+  titleHighlight: "en todo el país.",
+  // Línea chica debajo de los botones.
+  note: "Matrícula SSN 67142 · Por WhatsApp, mail o videollamada",
   lead: "Te explico qué cubre cada opción, y qué no, para que elijas con claridad. Comparo entre varias compañías y te acompaño cuando necesitás usar tu seguro.",
   primaryCta: "Escribime por WhatsApp",
   secondaryCta: "Pedí tu cotización",

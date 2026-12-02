@@ -22,7 +22,7 @@ Abrí http://localhost:3000. Cada vez que guardás un archivo, la página se act
 | Colores de la marca | `src/app/globals.css` (bloque "COLORES DE MARCA") |
 | Orden de las secciones | `src/app/page.tsx` |
 | El diseño de una sección | `src/components/sections/<Sección>.tsx` |
-| La foto de Romi | `public/images/portraits/romina-lenarduzzi.png` |
+| La foto de Romi | `public/images/portraits/romina-lenarduzzi.png` (portada) y `romina-lenarduzzi-face.png` (favicon, recorte cuadrado de la cara) |
 | Íconos de las coberturas | `src/components/icons.tsx` |
 
 **El 90% de los cambios se hacen en `src/content/site.ts`.** Si solo cambiás textos, no hace falta tocar nada más.

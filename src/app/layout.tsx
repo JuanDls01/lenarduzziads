@@ -32,7 +32,7 @@ const structuredData = {
       jobTitle: site.role,
       email: site.email,
       telephone: `+${site.whatsapp.number}`,
-      sameAs: [site.social.instagram.url],
+      sameAs: [site.social.instagram.url, site.social.tiktok.url],
       areaServed: { "@type": "Country", name: "Argentina" },
       hasCredential: {
         "@type": "EducationalOccupationalCredential",

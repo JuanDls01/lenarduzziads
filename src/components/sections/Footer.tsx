@@ -30,6 +30,13 @@ export function Footer() {
               Instagram {site.social.instagram.handle}
             </a>
           </li>
+          {site.social.tiktok.url && (
+            <li>
+              <a href={site.social.tiktok.url} target="_blank" rel="noopener" className="hover:text-on-brand">
+                TikTok {site.social.tiktok.handle}
+              </a>
+            </li>
+          )}
         </ul>
         <div className="rounded-2xl border border-on-brand/15 p-5 text-[0.82rem] leading-relaxed">
           <p className="font-semibold text-on-brand">{ssn.title}</p>

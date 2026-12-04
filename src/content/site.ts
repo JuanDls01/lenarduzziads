@@ -40,7 +40,10 @@ export const site = {
       url: "https://www.instagram.com/conromiseguros/",
     },
     facebook: { handle: "Facebook", url: "" },
-    tiktok: { handle: "TikTok", url: "" },
+    tiktok: {
+      handle: "@conromiseguros",
+      url: "https://www.tiktok.com/@conromiseguros",
+    },
   },
   onlineQuoter: {
     label: "Cotizá tu auto online en San Cristóbal",
@@ -67,6 +70,10 @@ export type Coverage = {
   /* Nombre corto para el círculo (como las destacadas de Instagram). */
   shortName: string;
   icon: IconName;
+  /* Foto de la tarjeta, en public/images/coverages/ (720 x 450 px). */
+  photo: string;
+  /* Qué se ve en la foto, para quien no puede verla. */
+  photoAlt: string;
   description: string;
   /* Pregunta y ejemplo que aparecen en el cotizador al elegir este seguro. */
   quoteQuestion: string;
@@ -80,6 +87,8 @@ export const coverages: Coverage[] = [
     name: "Auto",
     shortName: "Auto",
     icon: "car",
+    photo: "/images/coverages/seguro-auto.jpg",
+    photoAlt: "Pareja sonriendo con las llaves de su auto nuevo",
     description:
       "Responsabilidad civil, Terceros Completo o Todo Riesgo. Te muestro las opciones lado a lado antes de contratar.",
     quoteQuestion: "Marca, modelo y año del auto",
@@ -90,6 +99,8 @@ export const coverages: Coverage[] = [
     name: "Moto",
     shortName: "Moto",
     icon: "motorbike",
+    photo: "/images/coverages/seguro-moto.jpg",
+    photoAlt: "Moto circulando por una ruta",
     description: "Lo obligatorio no cubre robo. Te cuento las opciones que sí.",
     quoteQuestion: "Marca, modelo y año de la moto",
     quoteExample: "Ej: Honda Wave 110 2021",
@@ -98,6 +109,8 @@ export const coverages: Coverage[] = [
     name: "Hogar",
     shortName: "Hogar",
     icon: "house",
+    photo: "/images/coverages/seguro-hogar.jpg",
+    photoAlt: "Familia sentada en el sillón de su casa",
     description: "Incendio, robo, daños por agua y asistencia para tu casa.",
     quoteQuestion: "¿Casa o departamento? ¿Propia o alquilada?",
     quoteExample: "Ej: casa propia, 3 ambientes",
@@ -106,6 +119,8 @@ export const coverages: Coverage[] = [
     name: "Granizo",
     shortName: "Granizo",
     icon: "hail",
+    photo: "/images/coverages/seguro-granizo.jpg",
+    photoAlt: "Mano sosteniendo piedras de granizo",
     description:
       "Protegé tu auto, tu casa o tu cosecha de las tormentas de piedra.",
     quoteQuestion: "¿Qué querés proteger del granizo?",
@@ -115,6 +130,8 @@ export const coverages: Coverage[] = [
     name: "ART",
     shortName: "ART",
     icon: "hardHat",
+    photo: "/images/coverages/seguro-art.jpg",
+    photoAlt: "Trabajador de la construcción con casco, sonriendo",
     description:
       "Aseguradora de Riesgos del Trabajo, obligatoria si tenés empleados a cargo.",
     quoteQuestion: "Actividad y cantidad de empleados",
@@ -124,6 +141,8 @@ export const coverages: Coverage[] = [
     name: "Integral de Comercio",
     shortName: "Comercio",
     icon: "store",
+    photo: "/images/coverages/seguro-comercio.jpg",
+    photoAlt: "Comerciante en la puerta de su local",
     description:
       "Mercadería, local, vidrios y responsabilidad civil en una sola póliza.",
     quoteQuestion: "Rubro del comercio",
@@ -133,6 +152,8 @@ export const coverages: Coverage[] = [
     name: "Accidentes Personales",
     shortName: "Accidentes",
     icon: "bandage",
+    photo: "/images/coverages/seguro-accidentes-personales.jpg",
+    photoAlt: "Hombre corriendo al aire libre",
     description: "Para monotributistas y autónomos que trabajan sin ART.",
     quoteQuestion: "¿A qué te dedicás?",
     quoteExample: "Ej: electricista, monotributista",
@@ -141,6 +162,8 @@ export const coverages: Coverage[] = [
     name: "Embarcación de placer",
     shortName: "Embarcación",
     icon: "sailboat",
+    photo: "/images/coverages/seguro-embarcacion.jpg",
+    photoAlt: "Amigos navegando en un velero",
     description:
       "Lanchas, veleros y motos de agua: responsabilidad civil y daños al casco.",
     quoteQuestion: "Tipo de embarcación, marca y año",
@@ -150,6 +173,8 @@ export const coverages: Coverage[] = [
     name: "Mascotas",
     shortName: "Mascotas",
     icon: "paw",
+    photo: "/images/coverages/seguro-mascotas.jpg",
+    photoAlt: "Mujer abrazando a su perro",
     description:
       "Accidentes, enfermedades y responsabilidad civil para tu perro o gato.",
     quoteQuestion: "¿Perro o gato? Raza y edad",
@@ -159,6 +184,8 @@ export const coverages: Coverage[] = [
     name: "Seguro de Retiro",
     shortName: "Retiro",
     icon: "piggyBank",
+    photo: "/images/coverages/seguro-retiro.jpg",
+    photoAlt: "Pareja de jubilados sonriendo",
     description: "Planificá tus ahorros para concretar tus proyectos futuros.",
     quoteQuestion: "¿Qué te gustaría planificar?",
     quoteExample: "Ej: ahorrar para mi jubilación",

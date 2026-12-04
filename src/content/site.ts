@@ -213,6 +213,8 @@ export const insurers = [
   "Río Uruguay Seguros",
   "Victoria Seguros",
   "Integrity Seguros",
+  "Sancor Seguros",
+  "Federación Patronal",
   "Asociart ART",
   "PAX Assistance",
 ];

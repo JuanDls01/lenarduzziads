@@ -61,7 +61,7 @@ export function QuoteForm() {
               {coverages.map((c) => (
                 <label
                   key={c.name}
-                  className="cursor-pointer rounded-full border border-line bg-paper px-4 py-2 text-[0.95rem] font-medium transition-colors hover:border-brand has-checked:border-brand has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+                  className="cursor-pointer rounded-full border border-line bg-paper px-4 py-2 text-[0.95rem] font-medium transition-[color,background-color,border-color,scale] duration-150 ease-out-strong hover:border-brand active:scale-[0.97] motion-reduce:active:scale-100 has-checked:border-brand has-checked:bg-brand has-checked:text-on-brand has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
                 >
                   <input
                     type="radio"
@@ -103,7 +103,12 @@ export function QuoteForm() {
               className={field}
             />
           </div>
-          <div className="flex flex-col gap-2 sm:col-span-2">
+          {/*
+            La pregunta cambia según el seguro elegido. Con key={type} se
+            vuelve a montar y aparece con un fundido corto, así se nota el
+            cambio en vez de saltar de golpe.
+          */}
+          <div key={type} className="flex animate-fade flex-col gap-2 sm:col-span-2">
             <label htmlFor="q-detail" className={label}>
               {coverage.quoteQuestion}
             </label>

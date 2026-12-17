@@ -94,6 +94,8 @@
 
   --animate-seal: seal-spin 60s linear infinite;
   --animate-rise: rise 700ms var(--ease-out-strong) both;
+  /* Fundido corto para textos que cambian (la pregunta del cotizador). */
+  --animate-fade: fade 200ms var(--ease-out-strong) both;
   /* Cinta de logos de compañías: se mueve sola en horizontal. */
   --animate-marquee: marquee 40s linear infinite;
 
@@ -106,6 +108,12 @@
   @keyframes marquee {
     to {
       translate: -50% 0;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
     }
   }
 

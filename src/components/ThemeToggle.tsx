@@ -61,7 +61,7 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-colors hover:bg-surface"
+      className="grid size-11 cursor-pointer place-items-center rounded-full text-ink transition-[background-color,scale] duration-150 ease-out-strong hover:bg-surface active:scale-95"
     >
       <Moon className="size-5 dark:hidden" aria-hidden="true" />
       <Sun className="hidden size-5 dark:block" aria-hidden="true" />

@@ -10,6 +10,8 @@ import {
 /*
   Tarjetas de coberturas: foto, título, flecha y una línea de texto.
   Toda la tarjeta es clickeable: lleva al cotizador con ese seguro elegido.
+  Al tocarla se achica apenas (como los botones) y usa la misma curva
+  de movimiento que el resto de la página (ease-out-strong).
   3 columnas en escritorio, 2 en tablet y 1 en celular.
 */
 export function Coverages() {
@@ -27,7 +29,7 @@ export function Coverages() {
           {coverages.map((coverage) => (
             <li
               key={coverage.name}
-              className="group relative flex flex-col rounded-3xl border border-line bg-paper p-3 pb-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              className="group relative flex flex-col rounded-3xl border border-line bg-paper p-3 pb-5 shadow-sm transition-[translate,box-shadow,scale] duration-300 ease-out-strong hover:-translate-y-1 hover:shadow-lg active:scale-[0.97] active:duration-150 motion-reduce:transition-none motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100"
             >
               <div className="aspect-[16/10] overflow-hidden rounded-2xl bg-surface">
                 <Image
@@ -36,7 +38,7 @@ export function Coverages() {
                   width={720}
                   height={450}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="size-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none"
+                  className="size-full object-cover transition-[scale] duration-300 ease-out-strong group-hover:scale-105 motion-reduce:transition-none"
                 />
               </div>
               <div className="flex flex-1 flex-col gap-1.5 px-2 pt-4">

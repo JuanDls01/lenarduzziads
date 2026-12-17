@@ -89,13 +89,42 @@ export function Coverages() {
           </li>
         </ul>
 
-        <div className="mt-12 border-t border-line pt-5">
-          <h3 className="text-sm font-semibold">
-            {coveragesSection.insurersTitle}
-          </h3>
-          <p className="mt-2 text-[0.95rem] leading-relaxed text-muted">
-            {insurers.join(" · ")}
-          </p>
+        <h3 className="mt-16 font-display text-2xl font-bold tracking-tight sm:text-3xl">
+          {coveragesSection.insurersTitle}
+        </h3>
+      </div>
+
+      {/*
+        Cinta de logos: la lista va dos veces seguidas y se desplaza la mitad
+        de su ancho, así el movimiento no tiene cortes. Se frena al pasar el
+        mouse. Si la persona pidió menos movimiento, no se mueve y los logos
+        quedan en filas.
+      */}
+      <div className="group mt-8 overflow-hidden mask-x-from-90% mask-x-to-100% motion-reduce:mask-none">
+        <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
+          {[0, 1].map((copy) => (
+            <ul
+              key={copy}
+              aria-hidden={copy === 1 ? true : undefined}
+              className={`flex shrink-0 gap-5 pr-5 motion-reduce:container-page motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:pr-0 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
+            >
+              {insurers.map((insurer) => (
+                <li
+                  key={insurer.name}
+                  className="relative h-24 w-48 shrink-0 rounded-2xl border border-line bg-logo-chip sm:h-28 sm:w-56"
+                >
+                  <Image
+                    src={insurer.logo}
+                    alt={copy === 1 ? "" : insurer.name}
+                    fill
+                    unoptimized
+                    sizes="14rem"
+                    className="object-contain p-5 sm:p-6"
+                  />
+                </li>
+              ))}
+            </ul>
+          ))}
         </div>
       </div>
     </section>

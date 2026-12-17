@@ -27,6 +27,8 @@
   lilac        lila del aro de su foto de perfil
   deep         fondo del pie de página
   whatsapp     verde del botón flotante de WhatsApp (no tocar)
+  logo-chip    fondo de los logos de las compañías (blanco siempre,
+               porque los logos están pensados para fondo claro)
   =====================================================================
 */
 
@@ -44,6 +46,7 @@
   --deep: #22143f;
   --on-deep: #d8cdef;
   --whatsapp: #1fa855;
+  --logo-chip: #ffffff;
   color-scheme: light;
 }
 
@@ -60,6 +63,7 @@
   --lilac: #8c7bb3;
   --deep: #0b0614;
   --on-deep: #b9aed0;
+  --logo-chip: #ffffff;
   color-scheme: dark;
 }
 
@@ -80,6 +84,7 @@
   --color-deep: var(--deep);
   --color-on-deep: var(--on-deep);
   --color-whatsapp: var(--whatsapp);
+  --color-logo-chip: var(--logo-chip);
 
   /* Tipografías: Gabarito para títulos, Hanken Grotesk para texto. */
   --font-display: var(--font-gabarito);
@@ -89,10 +94,18 @@
 
   --animate-seal: seal-spin 60s linear infinite;
   --animate-rise: rise 700ms var(--ease-out-strong) both;
+  /* Cinta de logos de compañías: se mueve sola en horizontal. */
+  --animate-marquee: marquee 40s linear infinite;
 
   @keyframes seal-spin {
     to {
       rotate: 360deg;
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      translate: -50% 0;
     }
   }
 

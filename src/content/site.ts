@@ -206,17 +206,23 @@ export const coveragesSection = {
     "Hola Romina, quisiera consultarte por un seguro que no vi en la página.",
 };
 
-/* Compañías con las que trabaja Romi. Se muestran como texto, sin logos. */
-export const insurers = [
-  "San Cristóbal",
-  "San Cristóbal Retiro",
-  "Río Uruguay Seguros",
-  "Victoria Seguros",
-  "Integrity Seguros",
-  "Sancor Seguros",
-  "Federación Patronal",
-  "Asociart ART",
-  "PAX Assistance",
+/*
+  Compañías con las que trabaja Romi. Se muestran con su logo en una cinta
+  que se mueve sola. El logo va en public/images/insurers/.
+  Para sumar una: agregá su logo a esa carpeta y copiá una línea de abajo.
+*/
+export const insurers: { name: string; logo: string }[] = [
+  { name: "San Cristóbal", logo: "/images/insurers/san-cristobal.svg" },
+  { name: "San Cristóbal Retiro", logo: "/images/insurers/san-cristobal-retiro.svg" },
+  { name: "Río Uruguay Seguros", logo: "/images/insurers/rio-uruguay.svg" },
+  { name: "Victoria Seguros", logo: "/images/insurers/victoria.svg" },
+  { name: "Integrity Seguros", logo: "/images/insurers/integrity.svg" },
+  { name: "Sancor Seguros", logo: "/images/insurers/sancor.svg" },
+  { name: "Federación Patronal", logo: "/images/insurers/federacion-patronal.png" },
+  { name: "Paraná Seguros", logo: "/images/insurers/parana.png" },
+  { name: "ATM Seguros", logo: "/images/insurers/atm.png" },
+  { name: "Asociart ART", logo: "/images/insurers/asociart.svg" },
+  { name: "PAX Assistance", logo: "/images/insurers/pax.webp" },
 ];
 
 export const policyReview = {
